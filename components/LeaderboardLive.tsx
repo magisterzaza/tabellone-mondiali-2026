@@ -40,13 +40,13 @@ export default function LeaderboardLive({
   const sorted = [...rows].sort((a, b) => b.total_points - a.total_points);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-[#2a3f7e] bg-[#13235e] shadow-lg">
       <table className="w-full text-sm">
-        <thead className="bg-slate-50 text-left text-slate-500">
+        <thead className="bg-[#1b2d6b] text-left text-xs uppercase tracking-wider text-[#9fb3e0]">
           <tr>
-            <th className="px-4 py-3 w-12">#</th>
-            <th className="px-4 py-3">Giocatore</th>
-            <th className="px-4 py-3 text-right">Punti</th>
+            <th className="w-12 px-4 py-3 font-medium">#</th>
+            <th className="px-4 py-3 font-medium">Giocatore</th>
+            <th className="px-4 py-3 text-right font-medium">Punti</th>
           </tr>
         </thead>
         <tbody>
@@ -56,17 +56,19 @@ export default function LeaderboardLive({
               <tr
                 key={r.id}
                 className={[
-                  "border-t border-slate-100",
-                  me ? "bg-emerald-50 font-semibold" : "",
+                  "border-t border-[#2a3f7e]",
+                  me ? "bg-[#1763d6]/25 font-semibold text-white" : "text-[#cdd9f5]",
                 ].join(" ")}
               >
-                <td className="px-4 py-3">
-                  {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}
+                <td className="px-4 py-3 text-lg">
+                  {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (
+                    <span className="text-sm text-[#9fb3e0]">{i + 1}</span>
+                  )}
                 </td>
                 <td className="px-4 py-3">
-                  {r.username} {me && <span className="text-emerald-600">(tu)</span>}
+                  {r.username} {me && <span className="text-[#3b8bff]">(tu)</span>}
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums">
+                <td className="px-4 py-3 text-right text-base font-semibold tabular-nums text-[#ffd24a]">
                   {r.total_points}
                 </td>
               </tr>
@@ -74,7 +76,7 @@ export default function LeaderboardLive({
           })}
           {sorted.length === 0 && (
             <tr>
-              <td colSpan={3} className="px-4 py-6 text-center text-slate-400">
+              <td colSpan={3} className="px-4 py-6 text-center text-[#9fb3e0]">
                 Nessun punteggio ancora. La classifica si popola man mano che
                 l'Admin inserisce i risultati.
               </td>

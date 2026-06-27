@@ -22,7 +22,7 @@ export default function AuthForm() {
       },
     });
     setLoading(false);
-    if (error) setError(error.message);
+    if (error && error.message) setError(error.message);
     else setSent(true);
   };
 
@@ -38,29 +38,31 @@ export default function AuthForm() {
   return (
     <form onSubmit={signIn} className="space-y-3">
       <div>
-        <label className="mb-1 block text-sm font-medium">Nickname (per la classifica)</label>
+        <label className="mb-1 block text-sm font-medium text-[#cdd9f5]">
+          Nickname (per la classifica)
+        </label>
         <input
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder="es. Galileo"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-[#2a3f7e] bg-[#0a1a4f] px-3 py-2 text-sm text-white placeholder:text-[#6b80b8] focus:border-[#3b8bff] focus:outline-none"
         />
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium">Email</label>
+        <label className="mb-1 block text-sm font-medium text-[#cdd9f5]">Email</label>
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="tu@email.com"
-          className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className="w-full rounded-lg border border-[#2a3f7e] bg-[#0a1a4f] px-3 py-2 text-sm text-white placeholder:text-[#6b80b8] focus:border-[#3b8bff] focus:outline-none"
         />
       </div>
-      {error && <p className="text-sm text-rose-600">{error}</p>}
+      {error && <p className="text-sm text-[#ff9d9d]">{error}</p>}
       <button
         disabled={loading}
-        className="w-full rounded-lg bg-emerald-600 py-2.5 font-semibold text-white disabled:opacity-50"
+        className="w-full rounded-xl bg-[#1b9e4b] py-2.5 font-semibold text-white transition hover:bg-[#178a41] disabled:opacity-50"
       >
         {loading ? "Invio…" : "Ricevi link di accesso"}
       </button>

@@ -48,14 +48,14 @@ export default function AdminPanel({
       <div className="space-y-6">
         {ROUNDS.map(({ key, label, points }) => (
           <section key={key}>
-            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
-              {label} · +{points}
+            <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#9fb3e0]">
+              {label} <span className="text-[#3b8bff]">· +{points}</span>
             </h2>
             <div className="grid gap-2 sm:grid-cols-2">
               {byRound(key).map((m) => (
                 <div
                   key={m.id}
-                  className="rounded-lg border border-slate-200 bg-white p-2"
+                  className="rounded-xl bg-white p-2 shadow-[0_2px_0_rgba(0,0,0,0.18)]"
                 >
                   {[m.team_a, m.team_b].map((t, side) =>
                     t ? (
@@ -64,13 +64,23 @@ export default function AdminPanel({
                         disabled={isPending}
                         onClick={() => run(() => setResult(m.id, t.id))}
                         className={[
-                          "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-sm",
+                          "flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-slate-700",
                           m.winner_team_id === t.id
-                            ? "bg-emerald-600 font-semibold text-white"
+                            ? "bg-[#1b9e4b] font-semibold text-white"
                             : "hover:bg-slate-100",
                         ].join(" ")}
                       >
-                        <span>{t.flag ?? "🏳️"}</span>
+                        {t.code ? (
+                          <img
+                            src={`/flags/${t.code.toLowerCase()}.png`}
+                            alt={t.name}
+                            width={24}
+                            height={18}
+                            className="h-[18px] w-6 rounded-sm object-cover"
+                          />
+                        ) : (
+                          <span>🏳️</span>
+                        )}
                         <span className="flex-1">{t.name}</span>
                         {m.winner_team_id === t.id && <span>✓ vince</span>}
                       </button>

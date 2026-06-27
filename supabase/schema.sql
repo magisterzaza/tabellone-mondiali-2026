@@ -154,26 +154,38 @@ create policy "pred_insert_own" on public.predictions for insert
 -- =====================================================================
 -- CLASSIFICA (sempre live)
 -- =====================================================================
-create or replace view public.leaderboard as
-with match_points as (
-  select pr.user_id,
-         case when pr.predicted_winner_team_id = m.winner_team_id
-              then rp.points else 0 end as pts
-  from public.predictions pr
-  join public.matches m       on m.id = pr.match_id and m.winner_team_id is not null
-  join public.round_points rp on rp.round = m.round
-),
-finalist_bonus as (
-  select pr.user_id, 5 as pts
-  from public.predictions pr
-  join public.matches m on m.id = pr.match_id and m.round = 'SF'
+-- Punteggio AD AVANZAMENTO: per ogni turno, conta le squadre che l'utente ha
+-- previsto come vincenti di quel turno e che vi sono ARRIVATE davvero, a
+-- prescindere dall'avversario. Il tabellone dell'utente può divergere da quello reale.
+create or replace view public.leaderboard with (security_invoker = on) as
+with actual as (   -- squadre realmente vincenti, per turno
+  select m.round, m.winner_team_id as team_id
+  from public.matches m
   where m.winner_team_id is not null
-    and pr.predicted_winner_team_id = m.winner_team_id
+),
+pred as (          -- squadre previste come vincenti dall'utente, per turno
+  select pr.user_id, m.round, pr.predicted_winner_team_id as team_id
+  from public.predictions pr
+  join public.matches m on m.id = pr.match_id
+),
+round_score as (   -- punti del turno per ogni avanzamento azzeccato
+  select p.user_id, sum(rp.points) as pts
+  from pred p
+  join actual a       on a.round = p.round and a.team_id = p.team_id
+  join public.round_points rp on rp.round = p.round
+  group by p.user_id
+),
+finalist_score as ( -- bonus +5 per ogni finalista (vincente di semifinale) azzeccato
+  select p.user_id, 5 * count(*) as pts
+  from pred p
+  join actual a on a.round = p.round and a.team_id = p.team_id
+  where p.round = 'SF'
+  group by p.user_id
 )
-select p.id, p.username,
-       coalesce((select sum(pts) from match_points  x where x.user_id = p.id), 0)
-     + coalesce((select sum(pts) from finalist_bonus y where y.user_id = p.id), 0) as total_points
-from public.profiles p
+select prof.id, prof.username,
+       coalesce((select pts from round_score    rs where rs.user_id = prof.id), 0)
+     + coalesce((select pts from finalist_score fs where fs.user_id = prof.id), 0) as total_points
+from public.profiles prof
 order by total_points desc;
 
 grant select on public.leaderboard to authenticated;

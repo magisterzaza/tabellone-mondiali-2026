@@ -38,10 +38,10 @@ export default async function BracketPage() {
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold">Il tuo tabellone</h1>
         {readOnly && (
-          <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-medium text-slate-700">
+          <span className="rounded-full border border-[#2a3f7e] bg-[#13235e] px-3 py-1 text-xs font-medium text-[#cdd9f5]">
             🔒 Pronostico inviato — sola lettura
           </span>
         )}

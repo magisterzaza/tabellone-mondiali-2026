@@ -2,9 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --wc-navy: #0a1a4f;
+  --wc-navy-dark: #06123a;
+  --wc-card: #13235e;
+  --wc-border: #2a3f7e;
+  --wc-blue: #1763d6;
+  --wc-blue-bright: #3b8bff;
+  --wc-red: #e4002b;
+  --wc-green: #1b9e4b;
+  --wc-gold: #ffd24a;
+}
+
 html,
 body {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: var(--wc-navy);
+  color: #e8eefc;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Barra tricolore decorativa (nazioni ospitanti 2026) */
+.wc-tricolor {
+  background: linear-gradient(
+    90deg,
+    var(--wc-red) 0 33.33%,
+    var(--wc-green) 33.33% 66.66%,
+    var(--wc-blue) 66.66% 100%
+  );
 }

@@ -53,12 +53,12 @@ export default async function PlayerBracketPage({
   return (
     <div>
       <div className="mb-4 flex items-center gap-3">
-        <Link href="/players" className="text-sm text-slate-500 hover:text-slate-900">
+        <Link href="/players" className="text-sm text-[#9fb3e0] hover:text-white">
           ← Giocatori
         </Link>
-        <h1 className="text-xl font-bold">
+        <h1 className="text-xl font-bold text-white">
           Tabellone di {profileRes.data.username}
-          {id === user.id && <span className="text-emerald-600"> (tu)</span>}
+          {id === user.id && <span className="text-[#3b8bff]"> (tu)</span>}
         </h1>
       </div>
       <Bracket matches={matches} initialPicks={picks} readOnly />

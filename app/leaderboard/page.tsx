@@ -20,7 +20,7 @@ export default async function LeaderboardPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-xl font-bold">Classifica</h1>
+      <h1 className="mb-4 text-xl font-bold text-white">Classifica</h1>
       <LeaderboardLive initialRows={rows} currentUserId={user.id} />
     </div>
   );

@@ -21,7 +21,7 @@ export default async function PlayersPage() {
     return (
       <div>
         <h1 className="mb-4 text-xl font-bold">Giocatori</h1>
-        <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+        <div className="rounded-lg border border-[#2a3f7e] bg-[#13235e] p-4 text-sm text-[#ffd24a]">
           I tabelloni degli altri giocatori saranno visibili dopo la chiusura
           dei pronostici.
         </div>
@@ -38,21 +38,21 @@ export default async function PlayersPage() {
   return (
     <div>
       <h1 className="mb-4 text-xl font-bold">Giocatori</h1>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-[#2a3f7e] bg-[#13235e] shadow-lg">
         {(players ?? []).map((p) => (
           <Link
             key={p.id}
             href={`/players/${p.id}`}
-            className="flex items-center justify-between border-t border-slate-100 px-4 py-3 text-sm first:border-t-0 hover:bg-slate-50"
+            className="flex items-center justify-between border-t border-[#2a3f7e] px-4 py-3 text-sm first:border-t-0 hover:bg-[#1b2d6b]"
           >
-            <span className="font-medium">
-              {p.username} {p.id === user.id && <span className="text-emerald-600">(tu)</span>}
+            <span className="font-medium text-[#cdd9f5]">
+              {p.username} {p.id === user.id && <span className="text-[#3b8bff]">(tu)</span>}
             </span>
-            <span className="text-slate-400">vedi tabellone →</span>
+            <span className="text-[#9fb3e0]">vedi tabellone →</span>
           </Link>
         ))}
         {(players ?? []).length === 0 && (
-          <p className="px-4 py-6 text-center text-sm text-slate-400">
+          <p className="px-4 py-6 text-center text-sm text-[#9fb3e0]">
             Nessun giocatore ha ancora inviato un pronostico.
           </p>
         )}
